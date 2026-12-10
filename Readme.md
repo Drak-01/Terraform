@@ -62,7 +62,7 @@ flowchart TB
 ### 5.1 Lancer LocalStack (terminal 1, à laisser ouvert)
 
 ```bash
-export LOCALSTACK_AUTH_TOKEN="votre-token"
+export LOCALSTACK_AUTH_TOKEN="ls-zEtoyayi-7125-xUPU-PiGo-LODIzefO610b"
 
 docker run --rm -it -p 4566:4566 \
   -e LOCALSTACK_AUTH_TOKEN=$LOCALSTACK_AUTH_TOKEN \
@@ -240,3 +240,6 @@ Copiez ce modèle après chaque séance.
 - Provider AWS : https://registry.terraform.io/providers/hashicorp/aws/latest/docs
 - Tutoriels HashiCorp : https://developer.hashicorp.com/terraform/tutorials
 - Documentation LocalStack : https://docs.localstack.cloud
+
+- https://developer.hashicorp.com/terraform/tutorials/modules/module-private-registry-share
+
