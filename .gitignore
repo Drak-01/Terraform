@@ -2,3 +2,10 @@
 *.tfstate
 *.tfstate.*
 crash.log
+# Terraform
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+*.tfvars
+tfplan
+*.tfplan
