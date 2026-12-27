@@ -1,0 +1,6 @@
+1. Sur papier d'abord, avant tout fichier : ce que tu veux construire, ce qui existe déjà sur ta machine, les contraintes (plages réseau, espace disque, versions). Tu l'as fait avec ta fiche d'inventaire dans le lab 1.
+2. terraform.tf et providers.tf : les versions de Terraform et du provider, et la connexion. Puis terraform init et terraform validate. Ça prouve que l'outil parle bien à la plateforme (ici, libvirt) avant d'écrire quoi que ce soit d'autre.
+3. main.tf avec la plus petite ressource utile, valeurs écrites en dur : par exemple juste le réseau. Un plan, un apply, une vérification avec virsh. Tu sais alors que ça marche.
+4. variables.tf, une fois que tu vois ce qui change vraiment d'une exécution à l'autre : tu remplaces les valeurs en dur par des variables, tu ajoutes types, descriptions et validation, et tu écris terraform.tfvars.example.
+5. outputs.tf en dernier : les sorties ne servent que quand les ressources existent (adresses IP, commandes SSH).
+6. Le README.md au fil de l'eau, pas à la fin : tu y notes tes choix et tes pièges pendant que tu t'en souviens.
