@@ -8,11 +8,10 @@ module "vm" {
   vcpu             = each.value.vcpu
   disk_size_gib    = each.value.disk_size_gib
   user             = each.value.user
-  service_port     = each.value.service_port
+  firewall_rules   = each.value.firewall_rules
   pool_name        = var.pool_name
   base_volume_path = libvirt_volume.base.path
   ssh_public_key   = file(pathexpand(var.ssh_public_key_path))
-
   interfaces = [
     for c in each.value.interfaces : {
       network = libvirt_network.lab_net[c.network].name

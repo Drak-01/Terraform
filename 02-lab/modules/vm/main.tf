@@ -1,12 +1,12 @@
 # Le Disque système : overlay posé sur le socle partagé
 resource "libvirt_volume" "disk" {
-  name = "${var.name}.qcow2"
-  pool = var.pool_name
+  name     = "${var.name}.qcow2"
+  pool     = var.pool_name
   capacity = var.disk_size_gib * 1024 * 1024 * 1024
 
   target = {
     format = {
-        type = "qcow2"
+      type = "qcow2"
     }
   }
 
@@ -36,6 +36,14 @@ resource "libvirt_cloudinit_disk" "init" {
           ssh_authorized_keys = [trimspace(var.ssh_public_key)]
         }
       ]
+      runcmd = concat(
+        ["ufw default deny incoming"],
+        [
+          for r in var.firewall_rules :
+          "ufw allow from ${r.source} to any port ${r.port} proto tcp comment '${r.description}'"
+        ],
+        ["ufw --force enable"],
+      )
     }),
   ])
 

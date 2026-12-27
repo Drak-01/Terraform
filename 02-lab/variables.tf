@@ -28,7 +28,11 @@ variable "vms" {
     vcpu          = number
     disk_size_gib = number
     user          = string
-    service_port  = number
+    firewall_rules = list(object({
+      source      = string
+      port        = number
+      description = string
+    }))
     interfaces = list(object({
       network = string
       mac     = string

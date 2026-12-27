@@ -37,9 +37,20 @@ variable "pool_name" {
   description = "Nom du pool de stockage libvirt où sont créés les volumes."
 }
 
-variable "service_port" {
-  type        = number
-  description = "Port de l'application, à ouvrir dans le pare-feu de la VM."
+variable "firewall_rules" {
+  description = "Connexions entrantes autorisées. Tout le reste est refusé."
+  type = list(object({
+    source      = string
+    port        = number
+    description = string
+  }))
+
+  validation {
+    condition = alltrue([
+      for r in var.firewall_rules : can(cidrhost("${r.source}/32", 0))
+    ])
+    error_message = "Chaque source doit être une adresse IP, par exemple 10.10.2.1."
+  }
 }
 
 variable "ssh_public_key" {
