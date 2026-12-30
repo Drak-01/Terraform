@@ -1,0 +1,4 @@
+id: 2
+offre: M
+cle_ssh: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKzFHLCWCZiDYRya3AqKwPvEtKv7e9jZS5JIy1OpQm90 beta"
+ports: [80]

@@ -1,0 +1,3 @@
+image_path          = "~/images/noble-server-cloudimg-amd64.img"
+pool_name           = "default"
+ssh_public_key_path = "~/.ssh/tf_lab-ed25519.pub"
